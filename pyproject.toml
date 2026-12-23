@@ -141,5 +141,5 @@ omit = ["omni/targets/blender/blender_script.py"]      # runs inside Blender
 
 [tool.coverage.report]
 # a ratchet: raise it with the tests, never lower it (finalisation plan: 60 % of omni/)
-fail_under = 37
+fail_under = 39
 skip_covered = true

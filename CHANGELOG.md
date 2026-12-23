@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Security
+
+- The updater refuses an installer whose signed name is not the announced version, or whose version is not newer. An old
+  signed installer could be offered again as an update.
+
 ## [1.1.0] - 2026-11-09
 
 ### Changed
