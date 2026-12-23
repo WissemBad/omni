@@ -49,7 +49,8 @@ steps:
       - uv run --no-sync lint-imports
       - uv run --no-sync python scripts/typecheck.py
       - uv run --no-sync python scripts/release.py --check
-      - uv run --no-sync pip-audit --skip-editable
+      # CVE-2026-137940: a crash in PIL.ImageMath, without a fixed release yet. Ruff refuses that module (pyproject.toml).
+      - uv run --no-sync pip-audit --skip-editable --ignore-vuln CVE-2026-137940
 
   - name: python-test
     image: rust:1.99.0-bookworm

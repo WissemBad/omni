@@ -45,7 +45,7 @@ extend-exclude = ["web", "native", "build", "dist", ".venv", "typings"]
 [tool.ruff.lint]
 preview = true
 explicit-preview-rules = true
-select = ["E", "F", "W", "B", "I", "UP", "BLE", "RUF", "SIM", "PLW1514"]
+select = ["E", "F", "W", "B", "I", "UP", "BLE", "RUF", "SIM", "PLW1514", "TID251"]
 ignore = [
   "E501",    # long lines are fine in tables and docstrings
   "E701", "E702", "E731",
@@ -60,6 +60,9 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 "tools/*" = ["E402", "F401", "B018", "E741"]
 "tests/*" = ["E402", "E741"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"PIL.ImageMath".msg = "CVE-2026-137940 has no fixed Pillow yet; the audit ignores it because nothing here uses ImageMath"
 
 [tool.pyright]
 include = ["omni", "scripts"]
@@ -141,5 +144,5 @@ omit = ["omni/targets/blender/blender_script.py"]      # runs inside Blender
 
 [tool.coverage.report]
 # a ratchet: raise it with the tests, never lower it (finalisation plan: 60 % of omni/)
-fail_under = 37
+fail_under = 39
 skip_covered = true

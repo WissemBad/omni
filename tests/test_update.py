@@ -52,13 +52,14 @@ from omni.native import AVAILABLE, N
 SEED = bytes(range(32))
 
 
-def _release(monkeypatch, tmp_path, *, sums=True, sig=True, tamper_sig=False, tamper_exe=False, listed=True):
+def _release(monkeypatch, tmp_path, *, sums=True, sig=True, tamper_sig=False, tamper_exe=False, listed=True,
+             latest="9.9.9", version="9.9.9"):
     """A release served by a fake ``_asset_bytes``: installer, sums and their signature by the test key."""
     from omni.core.config import CONFIG
     monkeypatch.setattr(CONFIG, "workspace", tmp_path / "workspace")
     monkeypatch.setattr(update, "RELEASE_KEY", N.release_public_key(SEED).hex())
     exe = b"MZ installer"
-    name = "Omni-Setup-9.9.9.exe"
+    name = f"Omni-Setup-{version}.exe"
     body = (f"{hashlib.sha256(exe).hexdigest()}  {name if listed else 'other.exe'}\n").encode()
     signature = N.sign_release(SEED, body)
     if tamper_sig:
@@ -68,7 +69,8 @@ def _release(monkeypatch, tmp_path, *, sums=True, sig=True, tamper_sig=False, ta
     def fake(url, write, cancel=None, progress=None):
         write(files[url])
     monkeypatch.setattr(update, "_asset_bytes", fake)
-    return {"asset": {"url": "u-exe", "name": name, "size": len(exe), "sums": "u-sums" if sums else None,
+    return {"latest": latest,
+            "asset": {"url": "u-exe", "name": name, "size": len(exe), "sums": "u-sums" if sums else None,
                       "sig": "u-sig" if sig else None}}
 
 
@@ -85,6 +87,8 @@ def test_signed_release_downloads(monkeypatch, tmp_path):
 @pytest.mark.parametrize("kw, why", [
     ({"sums": False}, "pas signée"), ({"sig": False}, "pas signée"), ({"tamper_sig": True}, "invalide"),
     ({"listed": False}, "pas listé"), ({"tamper_exe": True}, "somme de contrôle"),
+    # an old installer, rightly signed in its time, announced as a newer version or as itself
+    ({"version": "0.1.0"}, "ne correspond pas"), ({"version": "0.1.0", "latest": "0.1.0"}, "pas plus récente"),
 ])
 def test_unsigned_or_altered_release_is_refused(monkeypatch, tmp_path, kw, why):
     info = _release(monkeypatch, tmp_path, **kw)

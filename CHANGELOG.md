@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Security
+
+- The updater refuses an installer whose signed name is not the announced version, or whose version is not newer. An old
+  signed installer could be offered again as an update.
+- ed25519-dalek 3 and curve25519-dalek 5.1 (RUSTSEC-2026-0620), which also remove 16 packages from the Rust lockfile, and
+  filelock 4.6. The Pillow advisory CVE-2026-137940 has no fix yet: the module it concerns, ImageMath, is not used and is
+  now refused by the linter.
+
 ## [1.1.0] - 2026-11-09
 
 ### Changed

@@ -27,7 +27,8 @@ and the checksums. A packaging mistake is found before the tag, not after it.
 ## Signed updates
 
 The updater installs a release only when `SHA256SUMS.txt` carries a valid ed25519 signature
-(`SHA256SUMS.txt.sig`, made with the release key) and the installer's SHA-256 is listed. The public key is
+(`SHA256SUMS.txt.sig`, made with the release key) and the installer's SHA-256 is listed. The
+installer's name, which the signature covers, must be the announced version, newer than the installed one. The public key is
 `RELEASE_KEY` in `omni/core/update.py`. The secret key (`scripts/release_sign.py keygen`) is kept offline and passed to
 the release script as `OMNI_RELEASE_KEY` (a file path; in the pipeline the secret `omni_release_key` holds its hex).
 Losing the key means installed copies refuse every later update: keep a backup.

@@ -6,6 +6,7 @@ asking: ``check`` only reports, ``download`` + ``install`` run when they press t
 The sums come from the same place as the installer, so they only prove the download is intact: the release key
 (ed25519, ``RELEASE_KEY``) signs ``SHA256SUMS.txt`` (``SHA256SUMS.txt.sig``, ``scripts/release_sign.py``) and an
 installer is run only when that signature and its sum are both right. Anything missing refuses the update.
+The signed sums name the installer with its version, so an old signed installer cannot be served as a newer release.
 """
 from __future__ import annotations
 
@@ -127,6 +128,12 @@ def download(info: dict, progress=None, cancel=None) -> Path:
     asset = info.get("asset")
     if not asset:
         raise RuntimeError("aucun installeur dans cette version")
+    # the name is what the signature covers: it must be the announced version, and a newer one than this
+    latest = info.get("latest", "")
+    if asset["name"] != f"Omni-Setup-{latest}.exe":
+        raise RuntimeError("l'installeur ne correspond pas à la version annoncée : téléchargement refusé")
+    if version_tuple(latest) <= version_tuple(__version__):
+        raise RuntimeError("cette version n'est pas plus récente : téléchargement refusé")
     if not asset.get("sums") or not asset.get("sig"):
         raise RuntimeError("cette version n'est pas signée : téléchargement refusé")
     expected = verified_sums(_small(asset["sums"]), _small(asset["sig"])).get(asset["name"], "")
