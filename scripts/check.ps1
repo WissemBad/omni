@@ -25,7 +25,8 @@ Step 'Python: lockfile is current' { uv lock --check }
 Step 'Python: ruff' { uv run --no-sync ruff check }
 Step 'Python: import contracts' { uv run --no-sync lint-imports }
 Step 'Python: types (pyright ratchet)' { uv run --no-sync python scripts/typecheck.py }
-Step 'Python: dependency advisories' { uv run --no-sync pip-audit --skip-editable }
+# the ignored advisory is explained in .woodpecker/check.yml
+Step 'Python: dependency advisories' { uv run --no-sync pip-audit --skip-editable --ignore-vuln CVE-2026-137940 }
 Step 'Versions agree' { uv run --no-sync python scripts/release.py --check }
 Step 'Python: tests and coverage' { uv run --no-sync pytest -q --cov=omni }
 Step 'Rust: format' { cargo fmt --manifest-path native/Cargo.toml -- --check }
