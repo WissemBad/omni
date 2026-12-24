@@ -15,15 +15,15 @@
   },
   "dependencies": {
     "@wissem-industries/ui": "^1.0.1",
-    "nuxt": "^4.5.2",
-    "three": "^0.180.0",
-    "vue": "^3.5.42"
+    "nuxt": "^4.7.1",
+    "three": "^0.187.0",
+    "vue": "^3.5.47"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.14",
-    "@types/three": "^0.180.0",
+    "@biomejs/biome": "^2.6.11",
+    "@types/three": "^0.187.0",
     "typescript": "^6.0.3",
-    "vitest": "^5.0.5",
-    "vue-tsc": "^3.3.11"
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.2"
   }
 }
