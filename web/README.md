@@ -25,14 +25,14 @@ suffit (la portée est déjà déclarée dans `web/.npmrc`).
 
 ## Écrans
 
-| Écran | URL | Contenu |
-| --- | --- | --- |
-| Accueil | `/<source>` | chiffres de la source, exports globaux (props, playermodels, sons) avec progression/annulation, addon GMod, outils, cœur Rust |
-| Modèles | `/<source>/models?tab=props\|characters` | une disposition commune : dossiers · liste · vue 3D · inspecteur. Props : résumé, matériaux et **textures brutes du jeu**, données. Personnages : apparence (préréglages, skins, bodygroups), matériaux, export GMod |
-| Textures | `/<source>/textures` | toutes les textures du jeu, filtres (format, rôle, usage, taille), aperçu par canal, plein écran, PNG ; matériaux et modèles qui l'utilisent |
-| Visionneuse | `/<source>/viewer` | sortie compilée (ou dossier externe) : contrôles, variantes, matériaux reliés à leur origine, os, données ; calques de debug |
-| Sons | `/<source>/sounds` | export (Rust, tags, langues, tout réécrire) et explorateur avec écoute |
-| Réglages | `/<source>/settings` | réglages serveur (qualité, collision, parallélisme, sons, GMod), stockage, maintenance, arrêt |
+| Écran       | URL                                      | Contenu                                                                                                                                                                                                              |
+| ----------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Accueil     | `/<source>`                              | chiffres de la source, exports globaux (props, playermodels, sons) avec progression/annulation, addon GMod, outils, cœur Rust                                                                                        |
+| Modèles     | `/<source>/models?tab=props\|characters` | une disposition commune : dossiers · liste · vue 3D · inspecteur. Props : résumé, matériaux et **textures brutes du jeu**, données. Personnages : apparence (préréglages, skins, bodygroups), matériaux, export GMod |
+| Textures    | `/<source>/textures`                     | toutes les textures du jeu, filtres (format, rôle, usage, taille), aperçu par canal, plein écran, PNG ; matériaux et modèles qui l'utilisent                                                                         |
+| Visionneuse | `/<source>/viewer`                       | sortie compilée (ou dossier externe) : contrôles, variantes, matériaux reliés à leur origine, os, données ; calques de debug                                                                                         |
+| Sons        | `/<source>/sounds`                       | export (Rust, tags, langues, tout réécrire) et explorateur avec écoute                                                                                                                                               |
+| Réglages    | `/<source>/settings`                     | réglages serveur (qualité, collision, parallélisme, sons, GMod), stockage, maintenance, arrêt                                                                                                                        |
 
 Les anciennes adresses `/<source>/props` et `/<source>/characters` redirigent vers Modèles. Les filtres, l'élément
 ouvert et l'onglet de l'inspecteur sont dans l'URL ; les liens entre ateliers (`?k=<clé>`, `?m=<modèle>`) ouvrent

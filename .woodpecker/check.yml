@@ -29,16 +29,16 @@ steps:
       - web-install
 
   - name: rust-check
-    image: rust:1.99.0-bookworm
+    image: rust:1.100.1-bookworm
     commands:
       - cargo fmt --manifest-path native/Cargo.toml -- --check
       - cargo clippy --manifest-path native/Cargo.toml --all-targets --no-default-features -- -D warnings
       - cargo test --manifest-path native/Cargo.toml --no-default-features
       # cargo-deny, pinned by version and SHA-256 (licences, advisories, sources)
-      - curl -fsSL -o /tmp/deny.tgz https://github.com/EmbarkStudios/cargo-deny/releases/download/0.20.2/cargo-deny-0.20.2-x86_64-unknown-linux-musl.tar.gz
-      - echo "9f12ed4c49936e09b48bf862b595cde2fe64fcbd9d74dfacac6131ca824c8d5f  /tmp/deny.tgz" | sha256sum -c -
+      - curl -fsSL -o /tmp/deny.tgz https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.3/cargo-deny-0.22.3-x86_64-unknown-linux-musl.tar.gz
+      - echo "f035cdae94653ba549241b4ef9e442b35649e9f7f5c1ee462381571763a9ff8c  /tmp/deny.tgz" | sha256sum -c -
       - tar -xzf /tmp/deny.tgz -C /tmp
-      - /tmp/cargo-deny-0.20.2-x86_64-unknown-linux-musl/cargo-deny --manifest-path native/Cargo.toml --config native/deny.toml check
+      - /tmp/cargo-deny-0.22.3-x86_64-unknown-linux-musl/cargo-deny --manifest-path native/Cargo.toml --config native/deny.toml check
 
   - name: python-check
     image: ghcr.io/astral-sh/uv:python3.12-bookworm
@@ -53,18 +53,18 @@ steps:
       - uv run --no-sync pip-audit --skip-editable --ignore-vuln CVE-2026-137940
 
   - name: python-test
-    image: rust:1.99.0-bookworm
+    image: rust:1.100.1-bookworm
     environment:
       UV_PROJECT_ENVIRONMENT: /tmp/venv
       VIRTUAL_ENV: /tmp/venv
       OMNI_REQUIRE_NATIVE: "1"
     commands:
       # uv, pinned by version and SHA-256
-      - curl -fsSL -o /tmp/uv.tgz https://github.com/astral-sh/uv/releases/download/0.12.18/uv-x86_64-unknown-linux-gnu.tar.gz
-      - echo "89eadd7c76fc063887959510d5ba0ab1264dfd5f1143b925ddb73021a40acf16  /tmp/uv.tgz" | sha256sum -c -
+      - curl -fsSL -o /tmp/uv.tgz https://github.com/astral-sh/uv/releases/download/0.13.17/uv-x86_64-unknown-linux-gnu.tar.gz
+      - echo "aed32e5d7f83da8d91dc5cd266791282eb2c4d0393ae825d26786d1cf72ac55c  /tmp/uv.tgz" | sha256sum -c -
       - tar -xzf /tmp/uv.tgz -C /tmp
       - export PATH="/tmp/uv-x86_64-unknown-linux-gnu:$PATH"
       - uv sync --locked --inexact
-      - uvx maturin@1.15.0 develop --release -m native/Cargo.toml --uv
+      - uvx maturin@1.16.0 develop --release -m native/Cargo.toml --uv
       - cargo clippy --manifest-path native/Cargo.toml --all-targets -- -D warnings
       - uv run --no-sync pytest -q --cov=omni --cov-report=term
