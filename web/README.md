@@ -1,22 +1,20 @@
 # omni web
 
 Interface d'omni : **Nuxt 4 + [Wissem UI](https://github.com/Wissem-Industries/ui)** (Nuxt layer), rendue en fichiers
-statiques que `omni ui` sert à côté de l'API. Elle ne contient aucune logique de conversion : tout passe par
-l'API (`omni/ui/`).
+statiques que le serveur local d'omni sert à côté de l'API. Elle ne contient aucune logique de conversion : tout passe par
+l'API (`crates/omni/src/server`).
 
 ## Lancer
 
-Le plus simple : `omni app` (la fenêtre) ou `omni ui` (le navigateur), après avoir construit l’interface.
-
 ```bash
 cd web && bun install && bun run build      # -> web/.output/public, après une modification de l'interface
-uv run python -m omni ui                  # depuis omni/ : http://127.0.0.1:8770
+cargo run --release -p omni -- ui          # à la racine : http://127.0.0.1:8770
 ```
 
 Mode développement (rechargement à chaud, l'API doit tourner sur le port 8770) :
 
 ```bash
-uv run python -m omni ui --no-open          # terminal 1
+cargo run --release -p omni -- ui --no-open # terminal 1
 cd web && bun run dev                       # terminal 2 : http://localhost:3000, /api est relayé vers 8770
 ```
 
@@ -27,11 +25,11 @@ suffit (la portée est déjà déclarée dans `web/.npmrc`).
 
 | Écran       | URL                                      | Contenu                                                                                                                                                                                                              |
 | ----------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Accueil     | `/<source>`                              | chiffres de la source, exports globaux (props, playermodels, sons) avec progression/annulation, addon GMod, outils, cœur Rust                                                                                        |
+| Accueil     | `/<source>`                              | chiffres de la source, exports globaux (props, playermodels, sons) avec progression/annulation, addon GMod, outils                                                                                                   |
 | Modèles     | `/<source>/models?tab=props\|characters` | une disposition commune : dossiers · liste · vue 3D · inspecteur. Props : résumé, matériaux et **textures brutes du jeu**, données. Personnages : apparence (préréglages, skins, bodygroups), matériaux, export GMod |
 | Textures    | `/<source>/textures`                     | toutes les textures du jeu, filtres (format, rôle, usage, taille), aperçu par canal, plein écran, PNG ; matériaux et modèles qui l'utilisent                                                                         |
 | Visionneuse | `/<source>/viewer`                       | sortie compilée (ou dossier externe) : contrôles, variantes, matériaux reliés à leur origine, os, données ; calques de debug                                                                                         |
-| Sons        | `/<source>/sounds`                       | export (Rust, tags, langues, tout réécrire) et explorateur avec écoute                                                                                                                                               |
+| Sons        | `/<source>/sounds`                       | export (tags, langues, tout réécrire)       et explorateur avec écoute                                                                                                                                               |
 | Réglages    | `/<source>/settings`                     | réglages serveur (qualité, collision, parallélisme, sons, GMod), stockage, maintenance, arrêt                                                                                                                        |
 
 Les anciennes adresses `/<source>/props` et `/<source>/characters` redirigent vers Modèles. Les filtres, l'élément
@@ -41,7 +39,7 @@ directement l'élément.
 ## Plusieurs sources
 
 L'interface ne connaît aucun jeu : elle lit `/api/sources` (id, titre, capacités) et n'affiche que les ateliers que la
-source déclare. Ajouter un jeu = une classe `omni/sources/base.py:Source` enregistrée dans `omni/sources/registry.py`.
+source déclare. Ajouter un jeu = un type qui implémente `Source` (`crates/omni/src/sources/mod.rs`).
 
 ## Organisation
 

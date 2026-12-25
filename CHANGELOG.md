@@ -4,13 +4,59 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+omni is now written in Rust from end to end. It does what 1.1.0 did, reads the same Omni folder and updates over it; what
+differs is listed here.
+
+### Added
+
+- Drop a `.mdl`, a `.gma` or an addon folder on the window to open it in the viewer. The installer can also open `.mdl`
+  and `.gma` files with omni on a double-click, and omni is in the "Open with" list of Windows.
+- `omni-cli.exe`, the command line, next to `Omni.exe`. New commands: `gltf`, `games add` and `games remove`.
+- A notification tells when a job ends while the window is in the background, not only when it is closed.
+- The installer adds the WebView2 runtime when Windows does not have it, and the window opens at once, before the server
+  behind it is ready.
+
+### Changed
+
+- One program without Python: the installer is much smaller and nothing is unpacked or imported at startup.
+- The window is Tauri instead of pywebview. Same place, same size, still one instance, still in the notification area
+  while a job runs.
+- Precise collision is computed by a Rust decomposition (miniacd) instead of CoACD: comparable shapes, not the same ones.
+  Convex hulls are computed exactly: same volumes, another order of the vertices in `phys.smd`.
+- Player models built from an outfit are compiled from `base.smd`, and a compilation that hangs is stopped after five
+  minutes.
+- glTF: a vertex that follows more than four bones keeps the four strongest, with their weights brought back to one.
+- Wissem UI 1.7. The icons are part of the interface: they show without a connection, and no outside service is asked
+  for them.
+- The command line is `omni-cli` instead of `omni` or `Omni.exe <command>`. `Omni.exe view <path>` still works.
+- Text files written by omni (`.qc`, `.vmt`, `.csv`) end their lines with LF.
+- Catalogs and caches are written again the first time a game is opened.
+
+### Removed
+
+- MP3 and re-encoded Ogg exports, and ffmpeg with them. A saved choice of either becomes "automatic": the game's Vorbis
+  sounds stay in `.ogg` without re-encoding, the others are written in lossless `.flac`.
+- `.blend` files. Blender opens the `.glb` files directly.
+- Data of the versions before 1.0 is no longer moved into the new layout (`omni migrate`): update to 1.1.0 first.
+- The commands `blend`, `migrate`, `native`, `selfcheck` and `app`.
+
+### Fixed
+
+- Models of a game read from extracted packages (007 First Light): their variants, size, and the flags of skinned and
+  linked ones are found again.
+- Exports no longer depend on the order in which files are read: two conversions of one model give the same files.
+- Titles of player models with accents are written in UTF-8 in their Lua file.
+- An invalid model key is refused with a clear message, and a missing `gmad.exe` too.
+- The sounds counted as exported are those really there: the list of errors of an earlier export no longer stays.
+- A compiled model whose name contains a dot opens in the viewer.
+- StudioMDL always stops with omni, even when omni is killed.
+
 ### Security
 
 - The updater refuses an installer whose signed name is not the announced version, or whose version is not newer. An old
   signed installer could be offered again as an update.
-- ed25519-dalek 3 and curve25519-dalek 5.1 (RUSTSEC-2026-0620), which also remove 16 packages from the Rust lockfile, and
-  filelock 4.6. The Pillow advisory CVE-2026-137940 has no fix yet: the module it concerns, ImageMath, is not used and is
-  now refused by the linter.
+- Downloads are checked against the certificates of Windows.
+- A material that points outside its addon (`..` in its path) is ignored by the viewer.
 
 ## [1.1.0] - 2026-11-09
 

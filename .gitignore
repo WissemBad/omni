@@ -1,19 +1,7 @@
-# python
-.venv/
-__pycache__/
-*.pyc
-.pytest_cache/
-.ruff_cache/
-/build/
 /dist/
-*.egg-info/
 
 # rust
-native/target/
-*.pyd
-*.so
-*.dylib
-*.pyd.bak
+/target/
 
 # web
 web/node_modules/
@@ -28,5 +16,4 @@ web/dist
 .DS_Store
 .idea/
 .vscode/
-/wheels/
-.coverage
+/crates/app/gen/

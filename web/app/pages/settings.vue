@@ -119,13 +119,12 @@ const COLLISIONS = [
   { label: 'Celle du jeu (recommandé)', value: 'game' },
   { label: 'Par pièces', value: 'parts' },
   { label: 'Enveloppe unique', value: 'hull' },
-  { label: 'Précise (CoACD, très lent)', value: 'coacd' },
+  { label: 'Précise (très lent)', value: 'coacd' },
 ]
 const FORMATS = [
   { label: 'Automatique : ogg sans réencodage + flac', value: 'auto' },
   { label: 'FLAC (tout sans perte)', value: 'flac' },
   { label: 'WAV (non compressé)', value: 'wav' },
-  { label: 'MP3 V0 (nécessite ffmpeg)', value: 'mp3' },
 ]
 const LANGS = [
   { label: 'Toutes les pistes de voix', value: 'all' },
@@ -219,7 +218,6 @@ async function stop() {
     icon: 'i-ri-shut-down-line',
   })
 }
-const rust = computed(() => system.value?.rust)
 </script>
 
 <template>
@@ -266,7 +264,6 @@ const rust = computed(() => system.value?.rust)
             <UFormField :label="`Conversions en parallèle : ${s.props.workers}`" :description="`Processus StudioMDL simultanés (${system?.cpus ?? '?'} cœurs sur ce PC).`">
               <USlider v-model="s.props.workers" :min="1" :max="Math.max(4, system?.cpus ?? 16)" :step="1" />
             </UFormField>
-            <USwitch v-model="s.props.blend" label="Produire aussi un .blend" description="Un fichier Blender par modèle (nécessite Blender)." />
             <USwitch v-model="s.props.gltf" label="Produire aussi un .glb (glTF)" description="Un fichier glTF par modèle (Blender, Godot, Unity…), sans logiciel externe." />
           </UCard>
 
@@ -281,10 +278,7 @@ const rust = computed(() => system.value?.rust)
           </UCard>
 
           <UCard :ui="{ body: 'space-y-5 p-4 sm:p-4' }">
-            <template #header>
-              <h2 class="text-base font-semibold text-highlighted">Sons</h2>
-              <p class="text-sm text-muted">Convertis par le cœur Rust, en parallèle.</p>
-            </template>
+            <template #header><h2 class="text-base font-semibold text-highlighted">Sons</h2></template>
             <UFormField label="Format"><USelect v-model="s.sounds.format" :items="FORMATS" class="w-full" /></UFormField>
             <UFormField label="Dialogues"><USelect v-model="s.sounds.languages" :items="LANGS" class="w-full" /></UFormField>
             <UFormField :label="`Fils de conversion : ${s.sounds.workers}`"><USlider v-model="s.sounds.workers" :min="1" :max="Math.max(4, (system?.cpus ?? 16) * 2)" :step="1" /></UFormField>
@@ -311,7 +305,7 @@ const rust = computed(() => system.value?.rust)
               </div>
               <UButton label="Revoir" icon="i-ri-slideshow-line" size="xs" color="neutral" variant="soft" @click="tour = true" />
             </div>
-            <USwitch v-model="s.general.open_browser" label="Ouvrir le navigateur au lancement" description="Pour la commande « omni ui » (l’application a sa propre fenêtre)." />
+            <USwitch v-model="s.general.open_browser" label="Ouvrir le navigateur au lancement" description="Pour la commande « omni-cli ui » (l’application a sa propre fenêtre)." />
             <UFormField label="Dossier des modèles et matériaux dans l’addon" description="Champ libre : models/&lt;dossier&gt;/&lt;jeu&gt; et materials/&lt;dossier&gt;/&lt;jeu&gt;. Exemples : omni, wissem/omni, import/wissem. Reconvertis les modèles après un changement.">
               <UInput v-model="s.general.namespace" class="w-full" placeholder="omni" />
             </UFormField>
@@ -363,33 +357,18 @@ const rust = computed(() => system.value?.rust)
           </div>
         </UCard>
 
-        <UCard :ui="{ body: 'grid gap-4 p-4 sm:p-4 md:grid-cols-2' }">
+        <UCard :ui="{ body: 'space-y-2 p-4 sm:p-4' }">
           <template #header>
             <h2 class="text-base font-semibold text-highlighted">Système</h2>
-            <p class="text-sm text-muted">Le cœur Rust fait le travail lourd (textures, sons, collisions) ; les outils externes servent à compiler et empaqueter.</p>
+            <p class="text-sm text-muted">omni lit les jeux et convertit tout lui-même ; ces outils servent à compiler les modèles et à empaqueter l’addon.</p>
           </template>
-          <div class="space-y-2">
-            <h3 class="text-xs font-semibold uppercase tracking-wide text-muted">Outils</h3>
-            <ul class="space-y-1.5">
-              <li v-for="t in system?.tools ?? []" :key="t.key" class="flex items-center gap-2 text-sm">
-                <UIcon :name="t.ok ? 'i-ri-checkbox-circle-fill' : 'i-ri-close-circle-fill'" class="size-4 shrink-0" :class="t.ok ? 'text-success' : 'text-error'" />
-                <span class="min-w-0 flex-1 truncate text-toned" :title="t.path">{{ t.label }}</span>
-              </li>
-            </ul>
-            <p v-if="system" class="text-xs text-muted">{{ system.cpus }} cœurs</p>
-          </div>
-          <div class="space-y-2">
-            <h3 class="text-xs font-semibold uppercase tracking-wide text-muted">Cœur Rust</h3>
-            <p class="text-sm text-toned">omni_native {{ rust?.native_version || '—' }} : textures, sons, collisions, géométrie, paquets du jeu.</p>
-            <UAlert
-              v-if="rust && !rust.native"
-              color="warning"
-              variant="subtle"
-              icon="i-ri-shield-line"
-              title="Module natif indisponible"
-              :description="rust.native_error || 'Reconstruis-le : python -m omni native --build'"
-            />
-          </div>
+          <ul class="grid gap-1.5 sm:grid-cols-2">
+            <li v-for="t in system?.tools ?? []" :key="t.key" class="flex items-center gap-2 text-sm">
+              <UIcon :name="t.ok ? 'i-ri-checkbox-circle-fill' : 'i-ri-close-circle-fill'" class="size-4 shrink-0" :class="t.ok ? 'text-success' : 'text-error'" />
+              <span class="min-w-0 flex-1 truncate text-toned" :title="t.path">{{ t.label }}</span>
+            </li>
+          </ul>
+          <p v-if="system" class="text-xs text-muted">omni {{ system.version }}, {{ system.cpus }} cœurs</p>
         </UCard>
 
         <OSystemMonitor />

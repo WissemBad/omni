@@ -1,0 +1,25 @@
+[package]
+name = "omni-formats"
+description = "Binary formats of omni: game packages, textures, audio, collision, skinning, glTF, Source files"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false          # the vendored ww2ogg examples name the upstream crate
+
+[dependencies]
+rayon = "1.10"
+lz4_flex = { version = "0.14", default-features = false, features = ["std", "safe-decode"] }
+texture2ddecoder = "0.1"
+texpresso = { version = "2", features = ["rayon"] }
+lewton = "0.10"
+miniz_oxide = "0.9"
+aes = "0.9"
+jpeg-encoder = { version = "0.7", default-features = false }
+ed25519-dalek = { version = "3", default-features = false, features = ["zeroize"] }
+
+[lints]
+workspace = true

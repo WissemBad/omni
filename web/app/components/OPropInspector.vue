@@ -18,7 +18,7 @@ const tab = defineModel<string>('tab', { default: 'summary' })
 const sid = useSourceId()
 const toast = useToast()
 
-/** The prop as a glTF .glb (Blender and other tools), written in the game's exports folder by a job. */
+/** The prop as a glTF .glb (Blender, Godot and other tools), written in the game's exports folder by a job. */
 async function exportGltf() {
   try {
     await api(`/${sid.value}/models/gltf`, { method: 'POST', body: { keys: [props.info.key] } })

@@ -178,7 +178,7 @@ export interface PreviewBuilding {
   stage?: string
 }
 
-// ---- output inspector (omni/ui/output.py)
+// ---- output inspector (crates/omni/src/viewer)
 export interface OutputItem {
   path: string
   name: string
@@ -389,11 +389,6 @@ export interface SystemInfo {
   namespace: string
   cpus: number
   setup?: { ready: boolean; can_convert: boolean }
-  rust: {
-    native: boolean
-    native_version: string
-    native_error: string
-  }
   tools: SystemTool[]
 }
 
@@ -440,8 +435,7 @@ export interface Settings {
     lods: boolean
     collision: string
     workers: number
-    blend: boolean
-    gltf?: boolean
+    gltf: boolean
   }
   characters: { max_tris: number; preview_size: number }
   sounds: { format: string; workers: number; tags: boolean; skip_stubs: boolean; languages: string }

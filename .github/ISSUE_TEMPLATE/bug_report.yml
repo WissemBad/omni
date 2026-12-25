@@ -6,8 +6,8 @@ body:
     id: version
     attributes:
       label: omni version
-      description: Shown in the settings page, or `omni --version`.
-      placeholder: 1.0.2
+      description: Shown in the settings page, or `omni-cli --version`.
+      placeholder: 2.0.0
     validations:
       required: true
   - type: dropdown

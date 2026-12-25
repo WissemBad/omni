@@ -1,4 +1,4 @@
-/** Thin client for the omni API (`/api/<source>/...`, see omni/ui/api.py). */
+/** Thin client for the omni API (`/api/<source>/...`, see crates/omni/src/server). */
 export function api<T>(path: string, opts?: Record<string, unknown>): Promise<T> {
   return $fetch<T>(`/api${path}`, opts as never)
 }

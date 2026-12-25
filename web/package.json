@@ -1,6 +1,6 @@
 {
   "name": "omni-web",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "description": "omni front-end: Nuxt + Wissem UI",
@@ -14,13 +14,14 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@wissem-industries/ui": "^1.0.1",
+    "@wissem-industries/ui": "^1.7.1",
     "nuxt": "^4.7.1",
     "three": "^0.187.0",
     "vue": "^3.5.47"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
+    "@types/node": "^26.6.12",
     "@types/three": "^0.187.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",

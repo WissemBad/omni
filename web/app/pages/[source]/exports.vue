@@ -88,19 +88,14 @@ interface ExportCard {
 const exports = computed<ExportCard[]>(() => {
   const out: ExportCard[] = []
   const q = settingsValues.value?.textures.quality ?? 'max'
-  const extra = [
-    settingsValues.value?.props.gltf && '.glb',
-    settingsValues.value?.props.blend && '.blend',
-  ]
-    .filter(Boolean)
-    .join(' et ')
+  const extra = settingsValues.value?.props.gltf ? ', avec un .glb par modèle' : ''
   if (caps.value.includes('props')) {
     out.push({
       key: 'props',
       kind: 'props',
       icon: 'i-ri-box-3-line',
       title: 'Tous les props',
-      text: `Le catalogue nommé vers Garry’s Mod, qualité « ${q} »${extra ? `, avec un ${extra} par modèle` : ''}.`,
+      text: `Le catalogue nommé vers Garry’s Mod, qualité « ${q} »${extra}.`,
       label: 'Convertir tout',
       action: exportProps,
     })
