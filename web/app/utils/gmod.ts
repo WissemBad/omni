@@ -1,6 +1,6 @@
 import type { Prop } from '~/utils/types'
 
-/** Where `omni` writes a converted prop inside the GMod addon (mirror of targets/source/build.py `_model_path`). */
+/** Where `omni` writes a converted prop inside the GMod addon (mirror of `model_path` in crates/omni/src/targets/source). */
 export function modelPath(sid: string, p: Pick<Prop, 'rel' | 'key'>, namespace = 'omni'): string {
   const base = `${namespace}/${sid}/`
   let path = base + p.rel

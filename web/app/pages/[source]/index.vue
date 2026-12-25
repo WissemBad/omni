@@ -32,7 +32,7 @@ onMounted(async () => {
 onBeforeUnmount(() => clearInterval(timer))
 watch(() => jobs.jobs.value.filter((j) => !['queued', 'running'].includes(j.phase)).length, load)
 
-const pct = (a = 0, b = 0) => (b ? Math.round((a / b) * 100) : 0)
+const pct = (a = 0, b = 0) => (b ? Math.min(100, Math.round((a / b) * 100)) : 0)
 const n = (v?: number | null) => (v ?? 0).toLocaleString('fr-FR')
 
 interface Bench {

@@ -1,35 +1,10 @@
 version: 2
 updates:
-  - package-ecosystem: uv
+  - package-ecosystem: cargo
     directory: /
     schedule:
       interval: cron
       cronjob: 10 7 21 * *
-      timezone: Europe/Paris
-    rebase-strategy: disabled
-    open-pull-requests-limit: 1
-    groups:
-      uv-security:
-        applies-to: security-updates
-        patterns:
-          - '*'
-      uv-minor-patch:
-        patterns:
-          - '*'
-        update-types:
-          - minor
-          - patch
-    cooldown:
-      default-days: 7
-    ignore:
-      - dependency-name: '*'
-        update-types:
-          - version-update:semver-major
-  - package-ecosystem: cargo
-    directory: /native
-    schedule:
-      interval: cron
-      cronjob: 20 7 21 * *
       timezone: Europe/Paris
     rebase-strategy: disabled
     open-pull-requests-limit: 1
@@ -75,3 +50,17 @@ updates:
       - dependency-name: '*'
         update-types:
           - version-update:semver-major
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: 40 7 21 * *
+      timezone: Europe/Paris
+    rebase-strategy: disabled
+    open-pull-requests-limit: 1
+    groups:
+      actions:
+        patterns:
+          - '*'
+    cooldown:
+      default-days: 7

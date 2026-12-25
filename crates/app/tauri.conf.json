@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Omni",
+  "identifier": "pro.wissem.omni",
+  "build": { "frontendDist": "pages" },
+  "app": {
+    "windows": [],
+    "security": { "csp": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" }
+  },
+  "bundle": {
+    "active": false,
+    "publisher": "Wissem's Industries",
+    "copyright": "Wissem's Industries",
+    "shortDescription": "Omni",
+    "icon": ["icons/icon.ico"]
+  }
+}

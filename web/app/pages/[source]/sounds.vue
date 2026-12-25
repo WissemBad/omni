@@ -48,11 +48,6 @@ const FORMATS = [
     value: 'wav',
     description: 'Tout décodé, non compressé : pour le montage, ≈ 140 Go.',
   },
-  {
-    label: 'MP3 (V0)',
-    value: 'mp3',
-    description: 'Réencode avec perte : ≈ 19 Go. Seulement si un outil n’accepte que du MP3.',
-  },
 ]
 
 async function start() {
@@ -268,9 +263,6 @@ const summaryRows = computed(() => {
     ['Erreurs', String(s.errors)],
     ...(s.stubs_skipped
       ? [['Amorces ignorées', Number(s.stubs_skipped).toLocaleString('fr-FR')]]
-      : []),
-    ...(s.engine
-      ? [['Moteur', String(s.engine) === 'rust' ? 'cœur Rust' : 'processus externes']]
       : []),
     ['Durée de l’export', `${Math.round(Number(s.seconds) / 60)} min`],
   ]

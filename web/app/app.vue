@@ -100,6 +100,7 @@ const showGames = computed(() => sources.value.length > 0 && route.path !== '/se
     </main>
     <OJobsPanel />
     <OConfirm />
+    <ODropZone />
     <OOnboarding v-model:open="tour" />
   </UApp>
 </template>

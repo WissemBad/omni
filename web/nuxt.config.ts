@@ -1,4 +1,4 @@
-// omni front-end: a client-side app (no SSR) built to static files that `omni ui` serves next to the API.
+// omni front-end: a client-side app (no SSR) built to static files that `omni-cli ui` serves next to the API.
 export default defineNuxtConfig({
   extends: ['@wissem-industries/ui'],
   compatibilityDate: '2026-09-19',
@@ -11,7 +11,12 @@ export default defineNuxtConfig({
     },
   },
   css: ['~/assets/css/app.css'],
-  // `bun run dev` talks to a running `omni ui` (port 8770).
+  // Every icon travels with the scripts: the built files have no server to ask, and omni contacts no outside service.
+  icon: {
+    provider: 'none',
+    clientBundle: { scan: { globInclude: ['app/**/*.{ts,vue}'] }, sizeLimitKb: 512 },
+  },
+  // `bun run dev` talks to a running `omni-cli ui` (port 8770).
   nitro: {
     devProxy: { '/api': { target: 'http://127.0.0.1:8770/api', changeOrigin: true } },
   },

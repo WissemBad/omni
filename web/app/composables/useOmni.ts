@@ -272,7 +272,7 @@ export function useSettings() {
   return { values, defaults, saving, load, save, reset }
 }
 
-/** Rust core, tools, workspace (home and settings pages). */
+/** Version, tools and folders (home and settings pages). */
 export function useSystem() {
   const info = useState<SystemInfo | null>('system', () => null)
   async function load() {
